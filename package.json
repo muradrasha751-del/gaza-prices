@@ -1,0 +1,14 @@
+{
+  "name": "gaza-prices",
+  "private": true,
+  "type": "module",
+  "description": "Gaza Prices MVP: server (Netlify Functions) for the Flutter app",
+  "scripts": {
+    "dev": "LOCAL_STORE=1 MOCK_LLM=1 node scripts/local-server.mjs",
+    "test": "node --test scripts/api.test.mjs",
+    "ai-test": "node scripts/run-ai-tests.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}
