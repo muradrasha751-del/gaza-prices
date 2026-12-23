@@ -1,0 +1,20 @@
+{
+  "note": "Starter inputs written by the team in the way shoppers talk. Replace or add real messages from testers (no names or phone numbers) and re-run after every change to the AI step.",
+  "cases": [
+    { "text": "السكر صار ب 7 شيكل", "expect": { "itemId": "sugar", "price": 7, "inStock": true } },
+    { "text": "الرز ب ٩", "expect": { "itemId": "rice", "price": 9, "inStock": true } },
+    { "text": "كيس الطحين نزل ل 55", "expect": { "itemId": "flour", "price": 55, "inStock": true } },
+    { "text": "لتر الزيت 14 ونص", "expect": { "itemId": "oil", "price": 14.5, "inStock": true } },
+    { "text": "العدس خلص عند ابو احمد", "expect": { "itemId": "lentils", "price": null, "inStock": false } },
+    { "text": "علبة الشاي ب 12 شيكل اليوم", "expect": { "itemId": "tea", "price": 12, "inStock": true } },
+    { "text": "طبق البيض غلي صار 28", "expect": { "itemId": "eggs", "price": 28, "inStock": true } },
+    { "text": "الحليب البودرة مش موجود بالمحل", "expect": { "itemId": "milk", "price": null, "inStock": false } },
+    { "text": "علبة الحمص ب ستة شيكل", "expect": { "itemId": "chickpeas", "price": 6, "inStock": true } },
+    { "text": "الملح 3 شيكل الكيلو", "expect": { "itemId": "salt", "price": 3, "inStock": true } },
+    { "text": "سكر ٦.٥", "expect": { "itemId": "sugar", "price": 6.5, "inStock": true } },
+    { "text": "الزيت غالي كتير اليوم", "expect": { "itemId": "oil", "price": null, "inStock": true } },
+    { "text": "اللحمة ب 80", "expect": { "itemId": null, "price": 80, "inStock": true } },
+    { "text": "الرز صار 10 بعد ما كان 9", "expect": { "itemId": "rice", "price": 10, "inStock": true } },
+    { "text": "شكرا", "expect": { "itemId": null, "price": null, "inStock": true } }
+  ]
+}
