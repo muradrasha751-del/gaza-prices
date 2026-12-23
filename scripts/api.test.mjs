@@ -75,8 +75,12 @@ test("saving a price updates the shop and clears the sample flag", async () => {
   assert.equal(p.price, 6.5);
   assert.equal(p.sample, false);
   assert.equal(p.confirmations, 1);
-  const again = await call("POST", "/api/prices", { shopId: "nus-1", itemId: "sugar", price: 6.5, source: "manual" });
-  assert.equal(again.body.shop.prices.find((x) => x.itemId === "sugar").confirmations, 2);
+  const same = await call("POST", "/api/prices", { shopId: "nus-1", itemId: "sugar", price: 6.5, source: "manual" });
+  assert.equal(same.body.shop.prices.find((x) => x.itemId === "sugar").confirmations, 1, "same person does not count twice");
+  const other = await call("POST", "/api/prices", { shopId: "nus-1", itemId: "sugar", price: 6.5, source: "manual" }, "2.2.2.2");
+  const confirmed = other.body.shop.prices.find((x) => x.itemId === "sugar");
+  assert.equal(confirmed.confirmations, 2);
+  assert.equal(confirmed.by, undefined, "caller ids are never returned");
 });
 
 test("saving rejects bad prices, items, shops and sources", async () => {
@@ -94,4 +98,28 @@ test("browser preflight (OPTIONS) is answered", async () => {
   const res = await handler(new Request("http://x/api/parse", { method: "OPTIONS" }), {});
   assert.equal(res.status, 204);
   assert.match(res.headers.get("access-control-allow-methods"), /POST/);
+});
+
+test("a price far below the area is marked suspicious and sorted after real ones", async () => {
+  // One person claims sugar is 2 at nus-3 while others sell around 6.5–8.
+  await call("POST", "/api/prices", { shopId: "nus-3", itemId: "sugar", price: 2, source: "manual" }, "5.5.5.5");
+  const r = await call("GET", "/api/search?area=nuseirat&item=sugar");
+  const fake = r.body.results.find((x) => x.shopId === "nus-3");
+  assert.equal(fake.suspicious, true);
+  const firstInStock = r.body.results.find((x) => x.inStock);
+  assert.notEqual(firstInStock.shopId, "nus-3");
+});
+
+test("the same person cannot confirm their own fake price", async () => {
+  await call("POST", "/api/prices", { shopId: "nus-3", itemId: "sugar", price: 2, source: "manual" }, "5.5.5.5");
+  const r = await call("GET", "/api/search?area=nuseirat&item=sugar");
+  assert.equal(r.body.results.find((x) => x.shopId === "nus-3").suspicious, true);
+});
+
+test("a second confirmation clears the suspicious flag", async () => {
+  await call("POST", "/api/prices", { shopId: "nus-3", itemId: "sugar", price: 2, source: "manual" }, "6.6.6.6");
+  const r = await call("GET", "/api/search?area=nuseirat&item=sugar");
+  const p = r.body.results.find((x) => x.shopId === "nus-3");
+  assert.equal(p.confirmations, 2);
+  assert.equal(p.suspicious, false);
 });
