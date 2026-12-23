@@ -23,10 +23,14 @@ class SearchViewModel extends BaseViewModel {
     }
   }
 
-  /// The shop we recommend: cheapest among in-stock prices that are not old.
+  /// The shop we recommend: cheapest in-stock price that is not old and not suspicious.
   String? get bestShopId {
     final ok = results
-        .where((r) => r.entry.inStock && r.entry.price != null && freshnessOf(r.entry.updatedAt) != Freshness.old)
+        .where((r) =>
+            r.entry.inStock &&
+            !r.entry.suspicious &&
+            r.entry.price != null &&
+            freshnessOf(r.entry.updatedAt) != Freshness.old)
         .toList()
       ..sort((a, b) => a.entry.price!.compareTo(b.entry.price!));
     return ok.isEmpty ? null : ok.first.shopId;
