@@ -7,6 +7,9 @@ class PriceEntry {
   final int confirmations;
   final bool sample;
 
+  /// Far below other shops and confirmed by fewer than two people.
+  final bool suspicious;
+
   const PriceEntry({
     required this.itemId,
     required this.price,
@@ -14,6 +17,7 @@ class PriceEntry {
     required this.updatedAt,
     required this.confirmations,
     required this.sample,
+    this.suspicious = false,
   });
 
   factory PriceEntry.fromJson(Map<String, dynamic> j) => PriceEntry(
@@ -23,6 +27,7 @@ class PriceEntry {
         updatedAt: DateTime.tryParse('${j['updatedAt']}')?.toLocal() ?? DateTime.now(),
         confirmations: (j['confirmations'] as num?)?.toInt() ?? 0,
         sample: j['sample'] == true,
+        suspicious: j['suspicious'] == true,
       );
 }
 
