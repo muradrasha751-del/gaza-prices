@@ -1,0 +1,11 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  errors:
+    # We keep package:flutter/material.dart and DropdownButtonFormField.value
+    # so the project also builds on the older Flutter versions in our labs.
+    deprecated_member_use: ignore
+  exclude:
+    - build/**
+    - android/**
+    - web/**
