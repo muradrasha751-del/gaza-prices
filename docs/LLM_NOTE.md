@@ -31,8 +31,8 @@ App → our server (`/api/parse`, Netlify Function) → Google Gemini API.
 - Re-run on every change to the prompt, schema or model.
 
 ## Cost (fill with real numbers after the first run)
-- Model: `gemini-2.5-flash-lite`. Price checked on 23 Dec 2026 at
-  ai.google.dev/gemini-api/docs/pricing: $0.10 per 1M input tokens, $0.40 per 1M output tokens
+- Model: `gemini-3.1-flash-lite` (set with `GEMINI_MODEL`). Price checked on 23 Dec 2026 at
+  aistudio.google.com/docs/pricing: $0.25 per 1M input tokens, $1.50 per 1M output tokens
   (free tier available for development). Prices change: re-check and write the date.
 - Per call = input tokens × input price + output tokens × output price.
 - Per active user = cost per call × calls per month.
