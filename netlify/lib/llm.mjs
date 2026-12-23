@@ -3,7 +3,7 @@
 // The key stays on the server (GEMINI_API_KEY env var). The app never sees it.
 import { ITEMS, ITEM_IDS, itemById, MIN_PRICE, MAX_PRICE } from "./catalog.mjs";
 
-const MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash-lite";
+const MODEL = process.env.GEMINI_MODEL || "gemini-3.1-flash-lite";
 const TIMEOUT_MS = 8000;
 export const MAX_TEXT = 200;
 
@@ -95,7 +95,11 @@ export async function parsePriceText(text) {
         }),
       },
     );
-    if (!res.ok) throw Object.assign(new Error(`ai_http_${res.status}`), { status: 502 });
+    if (!res.ok) {
+      // Shows in Netlify function logs; the user's text is not included.
+      console.error("Gemini error", res.status, (await res.text()).slice(0, 300));
+      throw Object.assign(new Error(`ai_http_${res.status}`), { status: 502 });
+    }
     const data = await res.json();
     const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text ?? "";
     let json = null;
