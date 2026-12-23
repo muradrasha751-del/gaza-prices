@@ -39,8 +39,28 @@ function publicShop(shop) {
     id: shop.id,
     name: shop.name,
     area: shop.area,
-    prices: Object.entries(shop.prices).map(([itemId, p]) => ({ itemId, ...p })),
+    prices: Object.entries(shop.prices).map(([itemId, { by, ...p }]) => ({ itemId, ...p })),
   };
+}
+
+// Protection against fake prices ("السكر صار ب 2"): a price far below what
+// other shops in the area charge is shown as "not confirmed" and is never
+// recommended as the cheapest until a second person confirms it.
+export const SUSPICIOUS_RATIO = 0.5;
+
+export function markSuspicious(rows) {
+  return rows.map((row) => {
+    const others = rows
+      .filter((o) => o.shopId !== row.shopId && o.inStock && typeof o.price === "number")
+      .map((o) => o.price)
+      .sort((a, b) => a - b);
+    let suspicious = false;
+    if (row.inStock && typeof row.price === "number" && others.length >= 2 && (row.confirmations || 0) < 2) {
+      const mid = others[Math.floor(others.length / 2)];
+      suspicious = row.price < mid * SUSPICIOUS_RATIO;
+    }
+    return { ...row, suspicious };
+  });
 }
 
 async function readBody(req) {
@@ -68,10 +88,16 @@ export default async (req, context) => {
       const itemId = url.searchParams.get("item");
       if (!areaById(area) || !itemById(itemId)) return fail(400, "bad_query");
       const shops = await loadShops();
-      const results = shops
+      const rows = shops
         .filter((s) => s.area === area && s.prices[itemId])
-        .map((s) => ({ shopId: s.id, shopName: s.name, itemId, ...s.prices[itemId] }))
-        .sort((a, b) => (a.inStock === b.inStock ? a.price - b.price : a.inStock ? -1 : 1));
+        .map((s) => {
+          const { by, ...p } = s.prices[itemId];
+          return { shopId: s.id, shopName: s.name, itemId, ...p };
+        });
+      const results = markSuspicious(rows).sort((a, b) =>
+        a.inStock !== b.inStock ? (a.inStock ? -1 : 1)
+        : a.suspicious !== b.suspicious ? (a.suspicious ? 1 : -1)
+        : a.price - b.price);
       return json(200, { area, itemId, results });
     }
 
@@ -135,11 +161,14 @@ export default async (req, context) => {
       const old = shop.prices[itemId];
       const newPrice = inStock === false ? old?.price ?? null : Math.round(price * 100) / 100;
       const same = old && !old.sample && old.price === newPrice && old.inStock === (inStock !== false);
+      // Only different people count as confirmations (hashed caller ids, never shown).
+      const by = same ? [...new Set([...(old.by || []), who])].slice(-20) : [who];
       shop.prices[itemId] = {
         price: newPrice,
         inStock: inStock !== false,
         updatedAt: new Date().toISOString(),
-        confirmations: same ? (old.confirmations || 0) + 1 : 1,
+        confirmations: by.length,
+        by,
         sample: false,
         source,
       };
