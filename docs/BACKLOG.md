@@ -9,13 +9,14 @@
 | Confirm or update a price after I visit a shop (AI step + confirm) | Must |
 | See if an item is in stock | Should |
 | Open a shop page with all its prices | Should |
+| Protect against fake prices: a price far below the area is shown "غير مؤكد" and never recommended until a second person confirms it; one person cannot confirm twice | Must (added after team review: "someone could post that sugar is 2 shekels") |
 
 ## Moved (next sprint)
 | Story | Why |
 |---|---|
 | Shopping list total at the cheapest shops | Core path first; no tester asked for it yet |
 | Call the shop from the app | Needs shop phone numbers and their consent |
-| Shop owner updates prices himself | Needs a simple owner login; wait for Week 10 test results |
+| Shop owner updates prices himself (with shoppers confirming) | Raised in team review. Needs an owner login and ties to the paid Featured page; next sprint after Week 10 tests |
 
 ## Cut (for now)
 | Story | Why |

@@ -3,7 +3,7 @@
 | Check | Status | How |
 |---|---|---|
 | Collect less | Done | No accounts, no names, no phone numbers, no location. Only area (chosen by the user, kept on the phone), item, price, stock, time. |
-| No IDs "just in case" | Done | Nothing personal is stored. Rate limits use a one-way hash of the IP, kept per day only. |
+| No IDs "just in case" | Done | Nothing personal is stored. Rate limits use a one-way hash of the IP, kept per day only. To count confirmations from different people, each price keeps up to 20 one-way hashes (never shown, replaced when the price changes). |
 | Tell users | Done | The update screen says the sentence is sent to an AI service (Google Gemini) and not to write names or numbers. |
 | What goes to the AI provider | Done | Only the short sentence the user typed (max 200 characters). Shop and user details are not sent. |
 | AI log | Done | Stores model, time, token counts and validation issues. Never the user's text. |
