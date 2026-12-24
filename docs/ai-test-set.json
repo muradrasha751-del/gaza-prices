@@ -15,8 +15,7 @@
     { "text": "الزيت غالي كتير اليوم", "expect": { "itemId": "oil", "price": null, "inStock": true } },
     { "text": "اللحمة ب 80", "expect": { "itemId": null, "price": 80, "inStock": true } },
     { "text": "الرز صار 10 بعد ما كان 9", "expect": { "itemId": "rice", "price": 10, "inStock": true } },
-    { "text": "شكرا", "expect": { "itemId": null, "price": null, "inStock": true }
-    { "text": "الشاي صار ب 13", "expect": { "itemId": "tea", "price": 13, "inStock": true } },
-    }
+    { "text": "شكرا", "expect": { "itemId": null, "price": null, "inStock": true } },
+    { "text": "الشاي صار ب 13", "expect": { "itemId": "tea", "price": 13, "inStock": true } }
   ]
 }
