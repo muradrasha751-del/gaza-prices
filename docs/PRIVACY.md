@@ -9,7 +9,7 @@
 | AI log | Done | Stores model, time, token counts and validation issues. Never the user's text. |
 | Lock storage | Done | Data is in Netlify Blobs, reachable only through our `/api` routes, which validate every write. No public database rules to get wrong. |
 | Keys | Done | Gemini key and admin token are Netlify environment variables, not in the app or Git. `.env` is in `.gitignore`. |
-| Spending limit | Team to set | Daily caps in code + a budget alert/cap with the provider. |
+| Spending limit | Done | Gemini key is on the free tier with no billing account linked, so it cannot be charged (checked 24 Dec 2026). Daily caps in code: 30 AI calls per user, 1,000 per day. |
 | Separate dev data | Done | Local runs use an in-memory store and a fake AI (`npm run dev`); production data is only on Netlify. |
 | Label AI output | Done | "اقتراح من الذكاء الاصطناعي – راجعه قبل الحفظ". Nothing is saved without the user's tap. |
 | Sample data marked | Done | Starter prices show "مثال" until a real user updates them. |
