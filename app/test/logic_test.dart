@@ -6,6 +6,7 @@ import 'package:gaza_prices/core/failures.dart';
 import 'package:gaza_prices/core/result.dart';
 import 'package:gaza_prices/core/time_ago.dart';
 import 'package:gaza_prices/data/repositories/prices_repository.dart';
+import 'package:gaza_prices/presentation/view_models/search_view_model.dart';
 import 'package:gaza_prices/presentation/view_models/update_price_view_model.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -86,6 +87,21 @@ void main() {
       vm.setPrice('7');
       expect(vm.canSave, isTrue);
     });
+  });
+
+  test('a suspicious price is never recommended as the cheapest', () async {
+    final now = DateTime.now().toIso8601String();
+    final repo = await repoWith((req) async => jsonRes({
+          'results': [
+            {'shopId': 'a', 'shopName': 'A', 'itemId': 'sugar', 'price': 6.5, 'inStock': true, 'updatedAt': now},
+            {'shopId': 'b', 'shopName': 'B', 'itemId': 'sugar', 'price': 7, 'inStock': true, 'updatedAt': now},
+            {'shopId': 'fake', 'shopName': 'F', 'itemId': 'sugar', 'price': 2, 'inStock': true, 'updatedAt': now, 'suspicious': true},
+          ]
+        }));
+    final vm = SearchViewModel(repo, areaId: 'nuseirat', itemId: 'sugar');
+    await vm.load();
+    expect(vm.results.last.entry.suspicious, isTrue);
+    expect(vm.bestShopId, 'a');
   });
 
   test('search results keep server order', () async {
