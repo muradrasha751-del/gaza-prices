@@ -53,12 +53,23 @@ class PriceCard extends StatelessWidget {
                   FreshnessPill(entry.updatedAt),
                   if (!entry.inStock)
                     const Pill('مش متوفر', color: Color(0xFFB3261E), background: Color(0xFFFDE7E5)),
+                  if (entry.suspicious)
+                    const Pill('غير مؤكد', color: Color(0xFF8A5A00), background: Color(0xFFFFF1D6)),
                   if (entry.sample) const SamplePill(),
                 ]),
-                if (entry.confirmations > 1) ...[
+                if (!entry.sample) ...[
                   const SizedBox(height: 4),
-                  Text('${entry.confirmations} أشخاص أكدوا السعر',
-                      style: const TextStyle(fontSize: 11, color: Colors.black54)),
+                  Text(
+                    entry.suspicious
+                        ? 'أرخص بكتير من باقي المحلات – بلّغ عنه شخص واحد، تأكد قبل ما تروح'
+                        : entry.confirmations > 1
+                            ? '${entry.confirmations} أشخاص أكدوا السعر'
+                            : 'بلّغ عنه شخص واحد',
+                    style: TextStyle(
+                      fontSize: 11,
+                      color: entry.suspicious ? const Color(0xFF8A5A00) : Colors.black54,
+                    ),
+                  ),
                 ],
               ]),
             ),
