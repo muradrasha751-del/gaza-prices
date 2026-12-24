@@ -15,6 +15,10 @@ class PriceCard extends StatelessWidget {
   final bool best;
   final VoidCallback? onTap;
 
+  /// When set, shows a visible "حدّث السعر" button on the card (added after
+  /// user test 1: the tester saw the price but could not find where to update it).
+  final VoidCallback? onUpdate;
+
   const PriceCard({
     super.key,
     required this.title,
@@ -22,6 +26,7 @@ class PriceCard extends StatelessWidget {
     this.subtitle,
     this.best = false,
     this.onTap,
+    this.onUpdate,
   });
 
   @override
@@ -39,7 +44,8 @@ class PriceCard extends StatelessWidget {
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.all(14),
-          child: Row(children: [
+          child: Column(children: [
+            Row(children: [
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(title, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
@@ -80,6 +86,22 @@ class PriceCard extends StatelessWidget {
                   fontWeight: FontWeight.bold,
                   color: entry.inStock ? green : Colors.black38,
                 )),
+            ]),
+            if (onUpdate != null) ...[
+              const SizedBox(height: 8),
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton.icon(
+                  onPressed: onUpdate,
+                  icon: const Icon(Icons.edit_note, size: 18),
+                  label: const Text('اشتريت من هون؟ حدّث السعر'),
+                  style: OutlinedButton.styleFrom(
+                    visualDensity: VisualDensity.compact,
+                    side: BorderSide(color: green.withAlpha(90)),
+                  ),
+                ),
+              ),
+            ],
           ]),
         ),
       ),
