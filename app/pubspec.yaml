@@ -1,7 +1,7 @@
 name: gaza_prices
 description: "أسعار غزة – find the cheapest up-to-date price of essentials near you."
 publish_to: 'none'
-version: 0.2.0+2
+version: 0.3.0+3
 
 environment:
   sdk: ^3.5.0
