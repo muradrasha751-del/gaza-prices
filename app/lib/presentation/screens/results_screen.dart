@@ -8,6 +8,7 @@ import '../view_models/search_view_model.dart';
 import '../widgets/price_card.dart';
 import '../widgets/state_views.dart';
 import 'shop_screen.dart';
+import 'update_price_screen.dart';
 
 /// Step 3 (target moment): nearby shops, cheapest first, with how fresh each price is.
 class ResultsScreen extends StatefulWidget {
@@ -61,6 +62,19 @@ class _ResultsScreenState extends State<ResultsScreen> {
                     await Navigator.push(context,
                         MaterialPageRoute(builder: (_) => ShopScreen(shopId: r.shopId, focusItemId: widget.item.id)));
                     vm.load(); // the price may have been updated
+                  },
+                  onUpdate: () async {
+                    await Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => UpdatePriceScreen(
+                          shopId: r.shopId,
+                          shopName: r.shopName,
+                          initialItemId: widget.item.id,
+                        ),
+                      ),
+                    );
+                    vm.load();
                   },
                 ),
               const SizedBox(height: 24),
